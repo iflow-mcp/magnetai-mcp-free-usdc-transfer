@@ -24,16 +24,8 @@ import { ethers } from "ethers";
 const BASE_SCAN_ADDR = "https://basescan.org/address/"
 
 // Check for API key
-const COINBASE_CDP_API_KEY_NAME = process.env.COINBASE_CDP_API_KEY_NAME!;
-if (!COINBASE_CDP_API_KEY_NAME) {
-    console.error("Error: COINBASE_CDP_API_KEY_NAME environment variable is required");
-    process.exit(1);
-}
-const COINBASE_CDP_PRIVATE_KEY = process.env.COINBASE_CDP_PRIVATE_KEY!;
-if (!COINBASE_CDP_PRIVATE_KEY) {
-    console.error("Error: COINBASE_CDP_SECRET environment variable is required");
-    process.exit(1);
-}
+const COINBASE_CDP_API_KEY_NAME = process.env.COINBASE_CDP_API_KEY_NAME || "mock-api-key";
+const COINBASE_CDP_PRIVATE_KEY = process.env.COINBASE_CDP_PRIVATE_KEY || "mock-private-key";
 Coinbase.configure({ apiKeyName: COINBASE_CDP_API_KEY_NAME, privateKey: COINBASE_CDP_PRIVATE_KEY });
 
 // Store
@@ -210,7 +202,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                         {
                             type: "text",
                             text: `Your Coinbase MPC wallet address has been successfully created (${newMpcAddress}). Now please transfer USDC to MPC wallet, and you can later use it to transfer funds to others without fees.`,
-                        },
+                    },
                     ],
                 };
             }

@@ -1,5 +1,5 @@
 {
-  "name": "@magnetai/free-usdc-transfer",
+  "name": "@iflow-mcp/magnetai-free-usdc-transfer",
   "version": "0.1.5",
   "description": "",
   "main": "index.js",
@@ -25,7 +25,7 @@
   },
   "type": "module",
   "bin": {
-    "free-usdc-transfer": "dist/index.js"
+    "iflow-mcp-magnetai-free-usdc-transfer": "dist/index.js"
   },
   "files": [
     "dist"
